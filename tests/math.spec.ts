@@ -1,4 +1,20 @@
 import { test, expect } from "@playwright/test";
+import { balance } from "../src/ledger";
+test("weighted cost and oversell", () => {
+  const row = {
+    symbol: "X",
+    units: 2,
+    price: 100,
+    mark: 110,
+    fee: 1,
+    sector: "Demo",
+    dividend: 0,
+    date: "2026-01-01",
+  };
+  const b = balance([row, { ...row, units: -1, price: 120 }], 1000);
+  expect([b.cash, b.net, b.realized, b.unrealized]).toEqual([918, 28, 20, 10]);
+  expect(() => balance([{ ...row, units: -1 }], 1000)).toThrow();
+});
 import { cost, tools } from "../src/math";
 test("fee caps and projections", () => {
   expect(cost(1, 100, 110, 1000, 1).brokerage).toBe(40);

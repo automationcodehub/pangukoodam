@@ -33,6 +33,9 @@ const Portfolio = lazy(() => import("./Portfolio"));
 import "./hub.css";
 const Hub = lazy(() => import("./Hub"));
 const modules = [
+  ["Practice lab", "practice", ChartCandlestick, "பயிற்சி"],
+  ["My holdings", "holdings", BriefcaseBusiness, "முதலீடு"],
+  ["Trade journal", "journal", History, "குறிப்புகள்"],
   ["Academy", "academy", Landmark, "கல்வி"],
   ["Calculators", "finance", Calculator, "கணிப்பான்கள்"],
   ["Compare brokers", "brokers", Layers, "தரகர்கள்"],
