@@ -25,7 +25,9 @@ export function Finance() {
                 ? 5
                 : /Units/.test(k)
                   ? 10
-                  : [100, 120, 150, 5][i],
+                  : k === "Trough"
+                    ? 80
+                    : [100, 120, 150, 5][i],
         ),
     );
   const nums = v.map(Number),

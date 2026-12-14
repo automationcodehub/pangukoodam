@@ -1,0 +1,46 @@
+name: Verify stock market hub
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish verified main branch to Pages after approval
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm audit
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm test -- --workers=2
+      - run: npx playwright test tests/hub.spec.ts --browser=firefox
+      - run: npx playwright test tests/hub.spec.ts --browser=webkit
+      - run: npm run build
+      - run: node tests/package-check.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: github-pages
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/deploy-pages@v4

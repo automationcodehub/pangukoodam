@@ -225,7 +225,7 @@ function App() {
             <span>Search stocks on NSE, BSE…</span>
           </button>
           <button
-            aria-label="Language"
+            aria-label={ta ? "EN language" : "தமிழ் language"}
             onClick={() => {
               language(!ta);
               localStorage.language = ta ? "en" : "ta";

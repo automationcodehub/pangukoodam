@@ -1,9 +1,13 @@
 # Pangukoodam · பங்குக்கூடம்
 
 Stock Market Hub  
-Analyze • Trade • Invest • Grow
+Learn • Practice • Analyze • Invest • Grow
 
-A client-side demonstration of an Indian equities dashboard. All data is synthetic. No accounts, broker connection, licensed prices, AI inference or external credentials are required.
+See [release notes](RELEASE.md) for deployment prerequisites, phase scope and data limitations. Dashboard quotes and practice prices are synthetic. The manual tracker and journal store your own inputs only on this device. Brokerage estimates use a limited pricing snapshot.
+
+Use the sidebar or stock search to switch tools. Try #academy, #finance, #practice, #holdings or #explorer. Language switching covers module labels and lesson explanations. For a production artifact check run npm run build followed by node tests/package-check.mjs. Add --live only to inspect the existing public dashboard.
+
+A client-side demonstration of an Indian equities dashboard. Market samples are synthetic. No accounts, broker connection, licensed prices, AI inference or external credentials are required.
 
 ## Local development
 

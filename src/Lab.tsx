@@ -30,7 +30,7 @@ export function Lab({ practice }: { practice: boolean }) {
   const [symbol, pick] = useState("RELIANCE"),
     [side, choose] = useState("Buy"),
     [error, report] = useState(""),
-    [tick, step] = useState(0);
+    [tick, step] = useState(Number(sessionStorage.tick || 0));
   const demo = (name: string) =>
     Math.round(
       stocks.find((s) => s.name === name)!.price *
@@ -64,7 +64,14 @@ export function Lab({ practice }: { practice: boolean }) {
               onChange={(e) => save({ capital: Number(e.target.value), rows })}
             />
           </label>
-          <button onClick={() => step(tick + 1)}>Next demo price</button>
+          <button
+            onClick={() => {
+              sessionStorage.tick = String(tick + 1);
+              step(tick + 1);
+            }}
+          >
+            Next demo price
+          </button>
         </>
       )}
       <Summary data={practice ? { cash, ...metrics } : metrics} />
@@ -253,6 +260,9 @@ type Entry = {
   date: string;
   result: number;
   notes: string[];
+  buy: number;
+  sell: number;
+  units: number;
   risk: number;
   limit: number;
 };
@@ -298,6 +308,9 @@ export function Journal() {
               ...entries,
               {
                 date: String(f.get("date")),
+                buy: Number(f.get("Buy")),
+                sell: Number(f.get("Sell")),
+                units: Number(f.get("Units")),
                 notes: prompts.map((k) => String(f.get(k))),
                 result:
                   (Number(f.get("Sell")) - Number(f.get("Buy"))) *
@@ -328,8 +341,8 @@ export function Journal() {
                 {k}
                 <input
                   type="number"
-                  min=".01"
-                  step={k === "Units" ? "any" : ".01"}
+                  min={k === "Units" ? 1 : 0.01}
+                  step={k === "Units" ? "1" : ".01"}
                   required
                   name={k}
                 />
@@ -351,7 +364,8 @@ export function Journal() {
             {e.date} · {e.notes[0]} · ₹{money(e.result)}{" "}
             {e.result < -e.risk && "Risk exceeded"}
           </summary>
-          Risk ₹{e.risk} · Daily limit ₹{e.limit}
+          Buy ₹{e.buy} · Sell ₹{e.sell} · Units {e.units} · Risk ₹{e.risk} ·
+          Daily limit ₹{e.limit}
           {e.notes.map((s, j) => (
             <p key={j}>
               {prompts[j]} · {s}

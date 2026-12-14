@@ -119,11 +119,13 @@ export function Academy({ mode, ta }: { mode: string; ta: boolean }) {
     .filter(
       ({ l }) =>
         !q.trim() ||
-        q
-          .toLowerCase()
-          .trim()
-          .split(/\s+/)
-          .some((w) => l.slice(0, 3).join(" ").toLowerCase().includes(w)),
+        (q.length === 1
+          ? l[0].startsWith(q.toUpperCase())
+          : q
+              .toLowerCase()
+              .trim()
+              .split(/\s+/)
+              .some((w) => l.slice(0, 3).join(" ").toLowerCase().includes(w))),
     );
   function open(i: number) {
     pick(i);
