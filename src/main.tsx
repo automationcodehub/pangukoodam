@@ -30,8 +30,18 @@ import "./banner.css";
 import { Gallery } from "./Gallery";
 const Chart = lazy(() => import("./Chart").then((m) => ({ default: m.Chart })));
 const Portfolio = lazy(() => import("./Portfolio"));
+import "./hub.css";
+const Hub = lazy(() => import("./Hub"));
+const modules = [
+  ["Academy", "academy", Landmark, "கல்வி"],
+  ["Calculators", "finance", Calculator, "கணிப்பான்கள்"],
+  ["Compare brokers", "brokers", Layers, "தரகர்கள்"],
+  ["Dictionary", "dictionary", Newspaper, "அகராதி"],
+  ["Learning FAQ", "faq", BrainCircuit, "கேள்விகள்"],
+] as const;
 const links = [
   ["Overview", "home", LayoutDashboard],
+  ...modules,
   ["Markets", "markets", ChartCandlestick],
   ["Watchlist", "watchlist", Star],
   ["Market gallery", "gallery", Landmark],
@@ -87,6 +97,12 @@ function App() {
   useEffect(() => {
     if (open) document.querySelector<HTMLElement>("aside .brand")?.focus();
   }, [open]);
+  const [ta, language] = useState(localStorage.language === "ta");
+  const current = modules.find((m) => m[1] === active);
+  useEffect(() => {
+    if (current) window.scrollTo(0, 0);
+    else document.getElementById(active)?.scrollIntoView();
+  }, [active, current]);
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     localStorage.watch = JSON.stringify(watch);
@@ -161,7 +177,7 @@ function App() {
           </a>
           <small lang="ta">பங்குக்கூடம்</small>
           <nav>
-            {links.map(([title, key, Icon], i) => (
+            {links.map(([title, key, Icon, tamil], i) => (
               <div key={key}>
                 {(i === 0 || key === "calculator") && (
                   <small>{i ? "Investment tools" : "Menu"}</small>
@@ -172,7 +188,7 @@ function App() {
                   onClick={() => toggle(false)}
                 >
                   <Icon size={19} />
-                  {title}
+                  {ta && tamil ? tamil : title}
                 </a>
               </div>
             ))}
@@ -202,6 +218,15 @@ function App() {
           >
             <Search size={18} />
             <span>Search stocks on NSE, BSE…</span>
+          </button>
+          <button
+            aria-label="Language"
+            onClick={() => {
+              language(!ta);
+              localStorage.language = ta ? "en" : "ta";
+            }}
+          >
+            {ta ? "EN" : "தமிழ்"}
           </button>
           <span className="demo">Demo data</span>
           <button
@@ -240,6 +265,21 @@ function App() {
               onChange={(e) => search(e.target.value)}
             />
           </div>
+          <div className="shortcuts">
+            {links
+              .filter(([name]) =>
+                name.toLowerCase().includes(query.toLowerCase()),
+              )
+              .map(([name, key]) => (
+                <a
+                  href={"#" + key}
+                  key={key}
+                  onClick={() => dialog.current?.close()}
+                >
+                  {name}
+                </a>
+              ))}
+          </div>
           <p>Demo quotes · Star to update watchlist</p>
           {rows(
             stocks.filter((s) => matches(s, query)).map((s) => s.i),
@@ -248,158 +288,178 @@ function App() {
           {!stocks.some((s) => matches(s, query)) && "No matching stocks"}
         </dialog>
         <main>
-          <motion.div
-            className="hero"
-            onPointerMove={trackDepth}
-            onPointerLeave={resetDepth}
-            initial={{ opacity: 0.75 }}
-            animate={{ opacity: 1 }}
-          >
-            <div className="eyebrow">Pangukoodam</div>
-            <h1>
-              Stock Market <em>Hub</em>
-            </h1>
-            <div>
-              Analyze <i>•</i> Trade <i>•</i> Invest <i>•</i> Grow
-            </div>
-            <MarketScene />
-          </motion.div>
-          <div className="row heading">
-            <h2>Market overview</h2>
-            <small>11 Dec 2026 · Simulated</small>
-          </div>
-          <div className="cards">
-            {stocks.slice(0, 3).map((s) => {
-              const Icon = s.change < 0 ? ArrowDownRight : ArrowUpRight;
-              return (
-                <button
-                  key={s.i}
-                  onPointerMove={trackDepth}
-                  onPointerLeave={resetDepth}
-                  onClick={() => show(s.i)}
-                  aria-pressed={id === s.i}
-                >
-                  <span>{s.name}</span>
-                  <strong>{money(s.price)}</strong>
-                  <div className={s.change < 0 ? "loss" : "gain"}>
-                    <Icon size={16} />
-                    {s.change > 0 ? "+" : ""}
-                    {money((s.price * s.change) / (100 + s.change))} (
-                    {sign(s.change)})
-                  </div>
-                  <Spark id={s.i} />
-                </button>
-              );
-            })}
-          </div>
-          <div className="pair top">
-            <Suspense fallback={<section id="markets">Loading chart…</section>}>
-              <Chart
-                id={id}
-                light={light}
-                price={quote(id, exchange)}
-                exchange={exchange}
-              />
+          {current ? (
+            <Suspense fallback="Loading…">
+              <Hub mode={active} title={ta ? current[3] : current[0]} ta={ta} />
             </Suspense>
-            <section id="watchlist">
-              <div className="row">
-                <h2>Watchlist</h2>
-                <button
-                  className="gain"
-                  onClick={() => dialog.current?.showModal()}
-                >
-                  + Add stock
-                </button>
-              </div>
-              <small>{exchange} · Demo prices</small>
-              {rows(watch, true)}
-              {!watch.length && <p>Add stocks to track them here.</p>}
-            </section>
-          </div>
-          <Gallery />
-          <div className="pair">
-            <section>
-              <div className="row">
-                <h2>Top movers</h2>
-                <div className="tabs">
-                  {["Gainers", "Losers"].map((t, i) => (
-                    <button
-                      key={t}
-                      aria-pressed={!!i === losers}
-                      onClick={() => sort(!!i)}
-                    >
-                      {t}
-                    </button>
-                  ))}
+          ) : (
+            <>
+              <motion.div
+                className="hero"
+                onPointerMove={trackDepth}
+                onPointerLeave={resetDepth}
+                initial={{ opacity: 0.75 }}
+                animate={{ opacity: 1 }}
+              >
+                <div className="eyebrow">Pangukoodam</div>
+                <h1>
+                  Stock Market <em>Hub</em>
+                </h1>
+                <div>
+                  Learn • Practice • Analyze <i>•</i> Invest <i>•</i> Grow
                 </div>
+                <MarketScene />
+              </motion.div>
+              <div className="shortcuts">
+                {modules.map(([name, key, , t]) => (
+                  <a key={key} href={"#" + key}>
+                    {ta ? t : name}
+                  </a>
+                ))}
               </div>
-              {rows(
-                stocks
-                  .slice(3)
-                  .filter((s) => s.change < 0 === losers)
-                  .sort((a, b) => (losers ? 1 : -1) * (a.change - b.change))
-                  .slice(0, 3)
-                  .map((s) => s.i),
-              )}
-            </section>
-            <section id="sectors">
-              <h2>Sector overview</h2>
-              {[
-                "Banking",
-                "Technology",
-                "Energy",
-                "Auto",
-                "Consumer goods",
-              ].map((s, i) => {
-                const v = [1.52, 1.18, 0.62, -0.37, -0.94][i];
-                return (
-                  <div className="sector" key={s}>
-                    <span>{s}</span>
-                    <div
-                      className={v < 0 ? "loss" : "gain"}
-                      style={{ width: Math.abs(v) * 55 + "%" }}
-                    />
-                    <span className={v < 0 ? "loss" : "gain"}>{sign(v)}</span>
+              <div className="row heading">
+                <h2>Market overview</h2>
+                <small>11 Dec 2026 · Simulated</small>
+              </div>
+              <div className="cards">
+                {stocks.slice(0, 3).map((s) => {
+                  const Icon = s.change < 0 ? ArrowDownRight : ArrowUpRight;
+                  return (
+                    <button
+                      key={s.i}
+                      onPointerMove={trackDepth}
+                      onPointerLeave={resetDepth}
+                      onClick={() => show(s.i)}
+                      aria-pressed={id === s.i}
+                    >
+                      <span>{s.name}</span>
+                      <strong>{money(s.price)}</strong>
+                      <div className={s.change < 0 ? "loss" : "gain"}>
+                        <Icon size={16} />
+                        {s.change > 0 ? "+" : ""}
+                        {money((s.price * s.change) / (100 + s.change))} (
+                        {sign(s.change)})
+                      </div>
+                      <Spark id={s.i} />
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="pair top">
+                <Suspense
+                  fallback={<section id="markets">Loading chart…</section>}
+                >
+                  <Chart
+                    id={id}
+                    light={light}
+                    price={quote(id, exchange)}
+                    exchange={exchange}
+                  />
+                </Suspense>
+                <section id="watchlist">
+                  <div className="row">
+                    <h2>Watchlist</h2>
+                    <button
+                      className="gain"
+                      onClick={() => dialog.current?.showModal()}
+                    >
+                      + Add stock
+                    </button>
                   </div>
-                );
-              })}
-            </section>
-          </div>
-          <div className="pair">
-            <section id="portfolio">
-              <h2>Portfolio overview</h2>
-              <Suspense>
-                <Portfolio />
-              </Suspense>
-            </section>
-            <section id="news">
-              <h2>Market news</h2>
-              <small>Fictional headlines · Demo session</small>
-              {[
-                "Banking leads sector advances",
-                "Sensex ends the session higher",
-                "Consumer stocks slip",
-              ].map((n, i) => (
-                <details key={n}>
-                  <summary>{n}</summary>
-                  <p>
-                    {
-                      [
-                        "SBI gained 3.14% in the simulated session.",
-                        "The sample index rose 0.62% to 81,765.42.",
-                        "The consumer goods basket fell 0.94%, with ITC down 1.22%.",
-                      ][i]
-                    }
-                  </p>
-                </details>
-              ))}
-            </section>
-          </div>
-          <Tools />
+                  <small>{exchange} · Demo prices</small>
+                  {rows(watch, true)}
+                  {!watch.length && <p>Add stocks to track them here.</p>}
+                </section>
+              </div>
+              <Gallery />
+              <div className="pair">
+                <section>
+                  <div className="row">
+                    <h2>Top movers</h2>
+                    <div className="tabs">
+                      {["Gainers", "Losers"].map((t, i) => (
+                        <button
+                          key={t}
+                          aria-pressed={!!i === losers}
+                          onClick={() => sort(!!i)}
+                        >
+                          {t}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  {rows(
+                    stocks
+                      .slice(3)
+                      .filter((s) => s.change < 0 === losers)
+                      .sort((a, b) => (losers ? 1 : -1) * (a.change - b.change))
+                      .slice(0, 3)
+                      .map((s) => s.i),
+                  )}
+                </section>
+                <section id="sectors">
+                  <h2>Sector overview</h2>
+                  {[
+                    "Banking",
+                    "Technology",
+                    "Energy",
+                    "Auto",
+                    "Consumer goods",
+                  ].map((s, i) => {
+                    const v = [1.52, 1.18, 0.62, -0.37, -0.94][i];
+                    return (
+                      <div className="sector" key={s}>
+                        <span>{s}</span>
+                        <div
+                          className={v < 0 ? "loss" : "gain"}
+                          style={{ width: Math.abs(v) * 55 + "%" }}
+                        />
+                        <span className={v < 0 ? "loss" : "gain"}>
+                          {sign(v)}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </section>
+              </div>
+              <div className="pair">
+                <section id="portfolio">
+                  <h2>Portfolio overview</h2>
+                  <Suspense>
+                    <Portfolio />
+                  </Suspense>
+                </section>
+                <section id="news">
+                  <h2>Market news</h2>
+                  <small>Fictional headlines · Demo session</small>
+                  {[
+                    "Banking leads sector advances",
+                    "Sensex ends the session higher",
+                    "Consumer stocks slip",
+                  ].map((n, i) => (
+                    <details key={n}>
+                      <summary>{n}</summary>
+                      <p>
+                        {
+                          [
+                            "SBI gained 3.14% in the simulated session.",
+                            "The sample index rose 0.62% to 81,765.42.",
+                            "The consumer goods basket fell 0.94%, with ITC down 1.22%.",
+                          ][i]
+                        }
+                      </p>
+                    </details>
+                  ))}
+                </section>
+              </div>
+              <Tools />
+            </>
+          )}
           <footer>
-            For educational use only. All quotes, charts, headlines and holdings
-            are simulated. Estimates exclude taxes and actual broker charges.
-            This is not investment advice. Returns are not guaranteed.
+            For educational use only. All quotes, charts, headlines and
+            dashboard holdings are simulated. Estimates exclude taxes and actual
+            broker charges. This is not investment advice. Returns are not
+            guaranteed.
           </footer>
         </main>
       </div>
