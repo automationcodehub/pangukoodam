@@ -33,6 +33,8 @@ const Portfolio = lazy(() => import("./Portfolio"));
 import "./hub.css";
 const Hub = lazy(() => import("./Hub"));
 const modules = [
+  ["Stock explorer", "explorer", TrendingUp, "பங்குகள்"],
+  ["Terms & support", "about", Landmark, "உதவி"],
   ["Practice lab", "practice", ChartCandlestick, "பயிற்சி"],
   ["My holdings", "holdings", BriefcaseBusiness, "முதலீடு"],
   ["Trade journal", "journal", History, "குறிப்புகள்"],
@@ -314,11 +316,13 @@ function App() {
                 <MarketScene />
               </motion.div>
               <div className="shortcuts">
-                {modules.map(([name, key, , t]) => (
-                  <a key={key} href={"#" + key}>
-                    {ta ? t : name}
-                  </a>
-                ))}
+                {modules
+                  .filter((m) => m[1] !== "about" && m[1] !== "faq")
+                  .map(([name, key, , t]) => (
+                    <a key={key} href={"#" + key}>
+                      {ta ? t : name}
+                    </a>
+                  ))}
               </div>
               <div className="row heading">
                 <h2>Market overview</h2>
@@ -434,6 +438,8 @@ function App() {
                 </section>
                 <section id="news">
                   <h2>Market news</h2>
+                  <a href="#explorer">Official market sources ↗</a>
+                  <br />
                   <small>Fictional headlines · Demo session</small>
                   {[
                     "Banking leads sector advances",
@@ -459,6 +465,8 @@ function App() {
             </>
           )}
           <footer>
+            <a href="#about">Terms, privacy, disclosures & support ↗</a>
+            <br />
             For educational use only. All quotes, charts, headlines and
             dashboard holdings are simulated. Estimates exclude taxes and actual
             broker charges. This is not investment advice. Returns are not

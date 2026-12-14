@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { stocks, quote, matches, money, sign } from "./data";
+import { returns } from "./provider";
 export function Tools() {
+  const [mode, select] = useState("Demo"),
+    [purchase, buy] = useState(""),
+    [mark, sell] = useState(""),
+    [charges, charge] = useState("0");
+  const manual = mode === "Manual",
+    available = mode !== "Verified";
   const [exchange, setExchange] = useState("NSE"),
     [id, setId] = useState(3),
     [date, setDate] = useState("2024-01-01"),
@@ -13,17 +20,29 @@ export function Tools() {
   const filtered = stocks.filter((s) => matches(s, query));
   const stock = filtered.find((s) => s.i === id) ?? filtered[0];
   const days = (Date.parse("2026-12-11") - Date.parse(date)) / 86400000;
-  const current = stock ? quote(stock.i, exchange) : 0;
-  const past =
-    Math.round(
-      current *
-        (1 + Math.sin(days / 120 + (stock?.i ?? 0)) * 0.19 - days * 0.00008) *
-        100,
-    ) / 100;
+  const current = manual
+    ? +mark
+    : stock && available
+      ? quote(stock.i, exchange)
+      : 0;
+  const past = manual
+    ? +purchase
+    : Math.round(
+        current *
+          (1 + Math.sin(days / 120 + (stock?.i ?? 0)) * 0.19 - days * 0.00008) *
+          100,
+      ) / 100;
   const gross = (current - past) * +qty,
-    fees = (current + past) * +qty * 0.001,
+    fees = manual ? +charges : (current + past) * +qty * 0.001,
     net = gross - fees;
+  const stats = returns(past, current, +qty, fees, days);
   const valid =
+    available &&
+    past > 0 &&
+    current > 0 &&
+    (!manual || charges !== "") &&
+    fees >= 0 &&
+    Number.isFinite(net) &&
     stock &&
     days > 0 &&
     date >= "2020-01-01" &&
@@ -36,9 +55,53 @@ export function Tools() {
       <section id="history">
         <h2>Historical investment analysis</h2>
         <p>
-          Simulated prices through 11 Dec 2026. Estimated fees are 0.1% per
-          side.
+          Reference date 11 Dec 2026. Demo includes weekends and fictional fees
+          of 0.1% per side. A closing price is a reference, not an execution
+          price. For manual entry, confirm the trading day and adjust prices and
+          units for splits and bonuses.
         </p>
+        <label>
+          Price source
+          <select value={mode} onChange={(e) => select(e.target.value)}>
+            <option>Demo</option>
+            <option>Manual</option>
+            <option>Verified</option>
+          </select>
+        </label>
+        {!available && (
+          <p>
+            UNAVAILABLE · No authorized historical feed.{" "}
+            <a href="#explorer">Official sources</a>
+          </p>
+        )}
+        {manual && (
+          <div className="fields">
+            <label>
+              Purchase ₹
+              <input
+                type="number"
+                value={purchase}
+                onChange={(e) => buy(e.target.value)}
+              />
+            </label>
+            <label>
+              Valuation price ₹
+              <input
+                type="number"
+                value={mark}
+                onChange={(e) => sell(e.target.value)}
+              />
+            </label>
+            <label>
+              All charges ₹
+              <input
+                type="number"
+                value={charges}
+                onChange={(e) => charge(e.target.value)}
+              />
+            </label>
+          </div>
+        )}
         <div className="fields">
           <label>
             Exchange
@@ -91,7 +154,11 @@ export function Tools() {
             <input
               readOnly
               value={
-                stock && days > 0 && date >= "2020-01-01"
+                stock &&
+                available &&
+                past > 0 &&
+                days > 0 &&
+                date >= "2020-01-01"
                   ? "₹" + money(past)
                   : "—"
               }
@@ -109,9 +176,21 @@ export function Tools() {
           </label>
           <label>
             Current price
-            <input readOnly value={stock ? "₹" + money(current) : "—"} />
+            <input
+              readOnly
+              value={
+                stock && available && current > 0 ? "₹" + money(current) : "—"
+              }
+            />
           </label>
         </div>
+        {valid && (
+          <p>
+            {days} days · Invested ₹{money(stats.invested)} · Value ₹
+            {money(stats.value)} · Net CAGR{" "}
+            {stats.cagr === null ? "—" : sign(stats.cagr)}
+          </p>
+        )}
         <div aria-live="polite">
           {valid ? (
             <div className="fields results">

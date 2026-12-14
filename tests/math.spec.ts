@@ -15,6 +15,14 @@ test("weighted cost and oversell", () => {
   expect([b.cash, b.net, b.realized, b.unrealized]).toEqual([918, 28, 20, 10]);
   expect(() => balance([{ ...row, units: -1 }], 1000)).toThrow();
 });
+import { returns, ranked, demo, feed } from "../src/provider";
+test("returns and market sorting", async () => {
+  expect(returns(100, 110, 10, 10, 365).cagr).toBeCloseTo(9);
+  const rows = await feed(demo)("NSE");
+  expect(ranked(rows, "Gainers")[0].symbol).toBe("SBIN");
+  expect(ranked(rows, "Losers")[0].symbol).toBe("WIPRO");
+  expect(await demo.adjustedClose("BSE", "ITC", "2026-12-11")).toBeNull();
+});
 import { cost, tools } from "../src/math";
 test("fee caps and projections", () => {
   expect(cost(1, 100, 110, 1000, 1).brokerage).toBe(40);
