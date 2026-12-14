@@ -1,0 +1,163 @@
+.banner-picks {
+  display: flex;
+  gap: 6px;
+  margin-top: 20px;
+  width: fit-content;
+  position: relative;
+  z-index: 1;
+}
+.picture {
+  background-repeat: no-repeat;
+}
+.banner-picks button {
+  width: clamp(36px, 3.5vw, 56px);
+  aspect-ratio: 1.32;
+  border: 1px solid #7890aa;
+  border-radius: 7px;
+  background-color: #071328;
+}
+.banner-picks button:hover,
+.banner-picks button[aria-pressed="true"] {
+  border-color: #ffdc85;
+  box-shadow:
+    0 0 0 1px #ffdc85,
+    0 0 14px #f5b84142;
+}
+.p0 {
+  background-image: url(/market.webp);
+  background-position: center;
+  background-size: cover;
+}
+.p1,
+.p2 {
+  background-image: url(/exchanges.webp);
+  background-size: auto 201%;
+  background-position: right top;
+}
+.p2 {
+  background-position: right bottom;
+}
+.p3,
+.p4,
+.p5,
+.p6 {
+  background-image: url(/commodities.webp);
+  background-size: 201% 201%;
+}
+.p4 {
+  background-position: right top;
+}
+.p5 {
+  background-position: left bottom;
+}
+.p6 {
+  background-position: right bottom;
+}
+.feature-art {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(90deg, #0c1c34, #020818 50%);
+  animation: appear 0.45s ease-out;
+}
+.feature-art .picture {
+  height: 100%;
+  aspect-ratio: 1.5;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 14%,
+    #000 86%,
+    transparent
+  );
+  margin-left: 14%;
+}
+.feature-art :is(.p1, .p2) {
+  width: 100%;
+  margin: 0;
+  mask-image: linear-gradient(90deg, transparent, #000 43%);
+}
+.feature-art span {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  background: #051126dc;
+  border: 1px solid #f3cd8155;
+  color: #ffda8b;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+@keyframes appear {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (min-width: 651px) {
+  .hero {
+    background-size:
+      100% 100%,
+      max(63%, 660px) auto;
+  }
+  .hero:has(.feature-art) {
+    background: #0c1c34;
+  }
+}
+@media (max-width: 860px) and (min-width: 651px) {
+  .hero {
+    background-size:
+      100% 100%,
+      65% 100%;
+  }
+  .feature-art .picture {
+    max-width: 86%;
+  }
+  .feature-art :is(.p1, .p2) {
+    max-width: 100%;
+  }
+}
+@media (max-width: 650px) {
+  .hero {
+    padding-bottom: calc(40vw + 47px);
+    background-position:
+      center,
+      center bottom 54px;
+    background-size:
+      100% 74%,
+      100% auto;
+  }
+  .hero .scene {
+    bottom: 54px;
+  }
+  .hero .motion-control {
+    bottom: 60px;
+  }
+  .banner-picks {
+    position: absolute;
+    inset: auto 10px 9px;
+    width: auto;
+    justify-content: center;
+    margin: 0;
+  }
+  .banner-picks button {
+    width: min(11vw, 48px);
+  }
+  .feature-art .picture {
+    margin: 0;
+  }
+  .feature-art span {
+    right: auto;
+    left: 9px;
+    top: 10px;
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+  .feature-art :is(.p1, .p2) {
+    mask-image: none;
+  }
+}

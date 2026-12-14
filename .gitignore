@@ -1,0 +1,9 @@
+node_modules
+dist
+*.log
+art.png
+test-results
+playwright-report
+
+/1440.jpg
+/390.jpg

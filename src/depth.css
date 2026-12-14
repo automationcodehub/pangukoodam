@@ -1,0 +1,302 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    0 10px 24px #02091421,
+    inset 0 1px #ffffff17;
+}
+.scene {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 63%;
+  z-index: -1;
+  pointer-events: none;
+  perspective: 700px;
+}
+.illumination {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+}
+.bull {
+  background: radial-gradient(
+    ellipse 22% 74% at 32% 48%,
+    #00ffc432,
+    transparent
+  );
+}
+.bear {
+  background: radial-gradient(
+    ellipse 24% 76% at 77% 49%,
+    #ff912e38,
+    transparent
+  );
+}
+.medallion {
+  position: absolute;
+  left: 51%;
+  top: 57%;
+  width: 10%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  transform-style: preserve-3d;
+  container-type: inline-size;
+  border-radius: 50%;
+  box-shadow: 0 0 32px #ffb12555;
+}
+.coin {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(-24deg) rotateZ(-9deg);
+}
+.coin span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#a86310 0deg 3deg, #fdda83 3deg 6deg);
+}
+.coin span:last-child {
+  display: grid;
+  place-items: center;
+  font:
+    700 61cqw/1 "Segoe UI",
+    sans-serif;
+  color: #714007;
+  text-shadow:
+    0 1px #fff5b8,
+    0 -1px #733500;
+  border: 1px solid #ffeaa0;
+  background: linear-gradient(
+    126deg,
+    #ffe08b 6%,
+    #bd7715 34%,
+    #fff7b4 53%,
+    #efb441 68%,
+    #99600b
+  );
+  box-shadow:
+    inset 0 0 0 3cqw #ffeea6,
+    inset 0 0 0 5cqw #99520d,
+    inset 0 0 0 7cqw #ffda68;
+}
+.dust {
+  position: absolute;
+  left: 44%;
+  top: 70%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff4b7;
+  box-shadow:
+    2vw -4vw 2px #ffd376,
+    6vw -1vw 1px #fff3c2,
+    9vw -5vw 2px #ffe292,
+    -7vw 1vw 1px #49ffbf,
+    12vw 1vw 1px #ffba48,
+    -3vw -2vw 0 #ffdf8a,
+    16vw -3vw 1px #ffbc43,
+    -10vw -5vw 2px #afffe1;
+}
+.dust.far {
+  left: 50%;
+  top: 86%;
+  scale: 0.68;
+}
+.hero .motion-control {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  color: white;
+  padding: 8px;
+  border: 1px solid #ffffff52;
+  border-radius: 50%;
+  background: #071220d9;
+}
+.motion-control:hover {
+  background: #294263;
+}
+.cards button {
+  box-shadow:
+    0 4px 0 color-mix(in srgb, var(--line) 72%, var(--bg)),
+    0 9px 18px #030b1712,
+    inset 0 1px #ffffff13;
+  transform-style: preserve-3d;
+}
+.cards button:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, #78ceff0d, transparent 55%);
+}
+.sector div {
+  box-shadow:
+    inset 0 2px #ffffff38,
+    0 2px 0 #06182e45;
+}
+#portfolio .recharts-wrapper {
+  transform: perspective(420px) rotateX(31deg);
+  filter: drop-shadow(0 2px #0e526c) drop-shadow(0 3px #10344a)
+    drop-shadow(0 6px 5px #03112240);
+}
+@media (max-width: 1150px) {
+  .scene {
+    width: 65%;
+  }
+}
+@media (max-width: 650px) {
+  .scene {
+    inset: auto 0 0;
+    width: 100%;
+    aspect-ratio: 2.5;
+  }
+  .hero {
+    padding-bottom: clamp(128px, 36vw, 220px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .motion-control {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .illumination {
+    animation: breathe 4s ease-in-out infinite alternate;
+  }
+  .bear {
+    animation-delay: -4s;
+  }
+  .coin {
+    animation: turn 6s ease-in-out infinite alternate;
+  }
+  .dust {
+    animation: float 5s ease-in-out infinite;
+  }
+  .dust.far {
+    animation-delay: -2.5s;
+  }
+  .scene:is(.paused, .offscreen) * {
+    animation-play-state: paused;
+  }
+  .medallion {
+    transition: transform 0.35s ease-out;
+    transform: translate3d(
+      calc(var(--x, 0) * 14px),
+      calc(var(--y, 0) * 10px),
+      20px
+    );
+  }
+  .cards button,
+  .brand svg,
+  .theme svg,
+  .stock .badge,
+  #portfolio .recharts-wrapper,
+  nav a svg,
+  .stock button + button svg {
+    transition:
+      transform 0.32s cubic-bezier(0.2, 0.8, 0.3, 1),
+      box-shadow 0.25s;
+  }
+  .cards button > svg {
+    transform: translateZ(17px);
+  }
+  .cards button strong {
+    transform: translateZ(10px);
+  }
+  .cards polyline {
+    stroke-dasharray: 160;
+    animation: draw 1.4s ease-out;
+  }
+  .cards button:active {
+    transform: perspective(680px) translateY(2px);
+  }
+  .theme:hover svg {
+    transform: rotate(55deg);
+  }
+  .brand:hover svg,
+  nav a:hover svg,
+  .stock:hover .badge {
+    transform: perspective(140px) rotateY(-25deg) translateZ(9px);
+  }
+  .stock button + button:hover svg {
+    transform: rotate(20deg) scale(1.22);
+  }
+  #portfolio:hover .recharts-wrapper {
+    transform: perspective(420px) rotateX(12deg) rotateZ(12deg);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cards button:hover {
+      transform: perspective(680px) translateY(-4px)
+        rotateX(calc(var(--y, 0) * -10deg)) rotateY(calc(var(--x, 0) * 10deg));
+      box-shadow:
+        0 4px 0 var(--line),
+        0 16px 26px #02091830;
+    }
+    .cards button:hover:before {
+      background: radial-gradient(
+        circle at calc(50% + var(--x, 0) * 100%) calc(50% + var(--y, 0) * 100%),
+        #7edcff21,
+        transparent 64%
+      );
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .sector div {
+      transform-origin: left;
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes turn {
+  0% {
+    transform: translateY(-6%) rotateY(-34deg) rotateZ(-12deg);
+  }
+  50% {
+    transform: translateY(6%) rotateY(5deg) rotateZ(0);
+  }
+  100% {
+    transform: translateY(-5%) rotateY(36deg) rotateZ(9deg);
+  }
+}
+@keyframes breathe {
+  from {
+    opacity: 0.16;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes float {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(10px, -56px, 0);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 160;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0.25);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
