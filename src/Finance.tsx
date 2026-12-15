@@ -144,17 +144,27 @@ const directory = [
   "Kotak_Neo kotaksecurities.com",
   "ICICI_Direct icicidirect.com",
   "HDFC_Securities hdfcsec.com",
-  "Sharekhan sharekhan.com",
+  "Mirae_Asset_Sharekhan sharekhan.com",
   "Motilal_Oswal motilaloswal.com",
   "Paytm_Money paytmmoney.com",
   "SBI_Securities sbisecurities.in",
-  "IIFL_Securities indiainfoline.com",
+  "IIFL_Capital_Services indiainfoline.com",
   "Axis_Direct simplehai.axisdirect.in",
 ].map((x, i) => {
   const [name, domain] = x.split(" ");
   return {
     name: name.replaceAll("_", " "),
     site: "https://" + domain,
+    apps: [
+      [
+        "https://play.google.com/store/apps/details?id=com.zerodha.kite3",
+        "https://apps.apple.com/in/app/zerodha-kite-trade-invest/id1449453802",
+      ],
+      [
+        "https://play.google.com/store/apps/details?id=com.nextbillion.groww",
+        "https://apps.apple.com/in/app/groww-stocks-mutual-fund-ipo/id1404871703",
+      ],
+    ][i],
     partner: "Not Applied",
     pricing: [tariff.source, "https://groww.in/pricing"][i],
     fees: [
@@ -200,7 +210,7 @@ export function Brokers() {
       </button>{" "}
       Select up to four
       <div className="tiles">
-        {list.map(({ name, i, site }) => (
+        {list.map(({ name, i, site, apps }) => (
           <div key={i}>
             <button
               disabled={ids.length === 4 && !ids.includes(i)}
@@ -212,6 +222,12 @@ export function Brokers() {
               {name}
             </button>
             <a href={site}>Website ↗</a>
+            {apps && (
+              <div className="w-full">
+                <a href={apps[0]}>Google Play ↗</a> ·{" "}
+                <a href={apps[1]}>App Store ↗</a>
+              </div>
+            )}
           </div>
         ))}
       </div>

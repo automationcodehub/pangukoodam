@@ -15,6 +15,6 @@ test("Exchange and commodity artwork", async ({ page }) => {
         }),
       ),
     );
-    await gallery.screenshot({ path: "screenshots/gallery-" + width + ".png" });
+    await gallery.screenshot({ path: "design/screenshots/gallery-" + width + ".png" });
   }
 });

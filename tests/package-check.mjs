@@ -32,7 +32,7 @@ try {
     await page.waitForLoadState("networkidle");
     await page.screenshot({
       path:
-        "screenshots/" +
+        "design/screenshots/" +
         (live ? "production" : "candidate") +
         "-" +
         width +

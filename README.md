@@ -1,7 +1,13 @@
 # Pangukoodam · பங்குக்கூடம்
 
 Stock Market Hub  
-Learn • Practice • Analyze • Invest • Grow
+Analyze • Trade • Invest • Grow
+
+## Cinematic V3 review
+
+See the [before and after gallery and design notes](design/design-system.md), [asset inventory](design/asset-manifest.json) and [attribution report](design/asset-licenses.md). The V3 branch targets the existing source branch for review. Production uses an independent static branch.
+
+Run `npm run build`, then `npm exec -- vite preview --host 127.0.0.1 --port 4176 --base /pangukoodam/`. Visit http://127.0.0.1:4176/pangukoodam/ and open Academy → Visual guide to browse the 24 bilingual concept cards. Run `node design/review.mjs` for the responsive review. Captures are under design/screenshots.
 
 See [release notes](RELEASE.md) for deployment prerequisites, phase scope and data limitations. Dashboard quotes and practice prices are synthetic. The manual tracker and journal store your own inputs only on this device. Brokerage estimates use a limited pricing snapshot.
 
