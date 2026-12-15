@@ -1,0 +1,1460 @@
+[
+  {
+    "name": "banners/hero-768.webp",
+    "purpose": "Homepage",
+    "source": "OpenAI ImageGen / hero",
+    "original": [
+      1914,
+      822
+    ],
+    "optimized": [
+      768,
+      330
+    ],
+    "bytes": 53612,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/hero-768.avif",
+    "purpose": "Homepage",
+    "source": "OpenAI ImageGen / hero",
+    "original": [
+      1914,
+      822
+    ],
+    "optimized": [
+      768,
+      330
+    ],
+    "bytes": 31527,
+    "format": "heif",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/hero-1080.webp",
+    "purpose": "Homepage",
+    "source": "OpenAI ImageGen / hero",
+    "original": [
+      1914,
+      822
+    ],
+    "optimized": [
+      1080,
+      464
+    ],
+    "bytes": 97638,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/hero-1080.avif",
+    "purpose": "Homepage",
+    "source": "OpenAI ImageGen / hero",
+    "original": [
+      1914,
+      822
+    ],
+    "optimized": [
+      1080,
+      464
+    ],
+    "bytes": 57224,
+    "format": "heif",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/hero-1440.webp",
+    "purpose": "Homepage",
+    "source": "OpenAI ImageGen / hero",
+    "original": [
+      1914,
+      822
+    ],
+    "optimized": [
+      1440,
+      618
+    ],
+    "bytes": 158790,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/hero-1440.avif",
+    "purpose": "Homepage",
+    "source": "OpenAI ImageGen / hero",
+    "original": [
+      1914,
+      822
+    ],
+    "optimized": [
+      1440,
+      618
+    ],
+    "bytes": 90932,
+    "format": "heif",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/hero-1914.webp",
+    "purpose": "Homepage",
+    "source": "OpenAI ImageGen / hero",
+    "original": [
+      1914,
+      822
+    ],
+    "optimized": [
+      1914,
+      822
+    ],
+    "bytes": 247340,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/hero-1914.avif",
+    "purpose": "Homepage",
+    "source": "OpenAI ImageGen / hero",
+    "original": [
+      1914,
+      822
+    ],
+    "optimized": [
+      1914,
+      822
+    ],
+    "bytes": 135181,
+    "format": "heif",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/mobile-480.webp",
+    "purpose": "Homepage",
+    "source": "OpenAI ImageGen / mobile",
+    "original": [
+      1122,
+      1402
+    ],
+    "optimized": [
+      480,
+      600
+    ],
+    "bytes": 55696,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/mobile-480.avif",
+    "purpose": "Homepage",
+    "source": "OpenAI ImageGen / mobile",
+    "original": [
+      1122,
+      1402
+    ],
+    "optimized": [
+      480,
+      600
+    ],
+    "bytes": 30557,
+    "format": "heif",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/mobile-768.webp",
+    "purpose": "Homepage",
+    "source": "OpenAI ImageGen / mobile",
+    "original": [
+      1122,
+      1402
+    ],
+    "optimized": [
+      768,
+      960
+    ],
+    "bytes": 124736,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/mobile-768.avif",
+    "purpose": "Homepage",
+    "source": "OpenAI ImageGen / mobile",
+    "original": [
+      1122,
+      1402
+    ],
+    "optimized": [
+      768,
+      960
+    ],
+    "bytes": 66207,
+    "format": "heif",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/mobile-1080.webp",
+    "purpose": "Homepage",
+    "source": "OpenAI ImageGen / mobile",
+    "original": [
+      1122,
+      1402
+    ],
+    "optimized": [
+      1080,
+      1350
+    ],
+    "bytes": 212916,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/mobile-1080.avif",
+    "purpose": "Homepage",
+    "source": "OpenAI ImageGen / mobile",
+    "original": [
+      1122,
+      1402
+    ],
+    "optimized": [
+      1080,
+      1350
+    ],
+    "bytes": 109691,
+    "format": "heif",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "brand/mark-48.png",
+    "purpose": "Proposed emblem / app icon",
+    "source": "OpenAI ImageGen / logo",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      48,
+      48
+    ],
+    "bytes": 5483,
+    "format": "png",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "brand/mark-112.png",
+    "purpose": "Proposed emblem / app icon",
+    "source": "OpenAI ImageGen / logo",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      112,
+      112
+    ],
+    "bytes": 22913,
+    "format": "png",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "brand/mark-180.png",
+    "purpose": "Proposed emblem / app icon",
+    "source": "OpenAI ImageGen / logo",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      180,
+      180
+    ],
+    "bytes": 52027,
+    "format": "png",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "brand/mark-192.png",
+    "purpose": "Proposed emblem / app icon",
+    "source": "OpenAI ImageGen / logo",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 58368,
+    "format": "png",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "brand/mark-512.png",
+    "purpose": "Proposed emblem / app icon",
+    "source": "OpenAI ImageGen / logo",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      512,
+      512
+    ],
+    "bytes": 350802,
+    "format": "png",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "brand/share.jpg",
+    "purpose": "Social card with emblem",
+    "source": "OpenAI ImageGen / hero",
+    "original": [
+      1914,
+      822
+    ],
+    "optimized": [
+      1200,
+      630
+    ],
+    "bytes": 235826,
+    "format": "jpeg",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/bull.webp",
+    "purpose": "bull",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 19928,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/bear.webp",
+    "purpose": "bear",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 21192,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/candles.webp",
+    "purpose": "candles",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 19778,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/exchange.webp",
+    "purpose": "exchange",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 17356,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/terminal.webp",
+    "purpose": "terminal",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 17688,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/growth.webp",
+    "purpose": "growth",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 18758,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/rupees.webp",
+    "purpose": "rupees",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 20888,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/portfolio.webp",
+    "purpose": "portfolio",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 17602,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/profit.webp",
+    "purpose": "profit",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 16170,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/calculator.webp",
+    "purpose": "calculator",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 18478,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/options.webp",
+    "purpose": "options",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 14232,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/volatility.webp",
+    "purpose": "volatility",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 14094,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/shield.webp",
+    "purpose": "shield",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 17158,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/education.webp",
+    "purpose": "education",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 17222,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/chip.webp",
+    "purpose": "chip",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 20572,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/news.webp",
+    "purpose": "news",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 15734,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/ipo.webp",
+    "purpose": "ipo",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 18164,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/dividends.webp",
+    "purpose": "dividends",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 18300,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/time.webp",
+    "purpose": "time",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 20206,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/sip.webp",
+    "purpose": "sip",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 20042,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/global.webp",
+    "purpose": "global",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 20594,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/analytics.webp",
+    "purpose": "analytics",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 14144,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/star.webp",
+    "purpose": "star",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 16942,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/search.webp",
+    "purpose": "search",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 16030,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "illustrations/comparison.webp",
+    "purpose": "comparison",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      192,
+      192
+    ],
+    "bytes": 27190,
+    "format": "webp",
+    "theme": "both",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/dark/dashboard.webp",
+    "purpose": "Hero backdrop with candles",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 8330,
+    "format": "webp",
+    "theme": "dark",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/light/dashboard.webp",
+    "purpose": "Hero backdrop with candles",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 7308,
+    "format": "webp",
+    "theme": "light",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/dark/explorer.webp",
+    "purpose": "Hero backdrop with search",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 10296,
+    "format": "webp",
+    "theme": "dark",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/light/explorer.webp",
+    "purpose": "Hero backdrop with search",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 9020,
+    "format": "webp",
+    "theme": "light",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/dark/practice.webp",
+    "purpose": "Hero backdrop with terminal",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 11326,
+    "format": "webp",
+    "theme": "dark",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/light/practice.webp",
+    "purpose": "Hero backdrop with terminal",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 10048,
+    "format": "webp",
+    "theme": "light",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/dark/options.webp",
+    "purpose": "Hero backdrop with options",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 8684,
+    "format": "webp",
+    "theme": "dark",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/light/options.webp",
+    "purpose": "Hero backdrop with options",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 7468,
+    "format": "webp",
+    "theme": "light",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/dark/funds.webp",
+    "purpose": "Hero backdrop with sip",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 10818,
+    "format": "webp",
+    "theme": "dark",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/light/funds.webp",
+    "purpose": "Hero backdrop with sip",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 9608,
+    "format": "webp",
+    "theme": "light",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/dark/etf.webp",
+    "purpose": "Hero backdrop with global",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 12924,
+    "format": "webp",
+    "theme": "dark",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/light/etf.webp",
+    "purpose": "Hero backdrop with global",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 11966,
+    "format": "webp",
+    "theme": "light",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/dark/ipo.webp",
+    "purpose": "Hero backdrop with ipo",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 11052,
+    "format": "webp",
+    "theme": "dark",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/light/ipo.webp",
+    "purpose": "Hero backdrop with ipo",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 9700,
+    "format": "webp",
+    "theme": "light",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/dark/holdings.webp",
+    "purpose": "Hero backdrop with portfolio",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 10584,
+    "format": "webp",
+    "theme": "dark",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/light/holdings.webp",
+    "purpose": "Hero backdrop with portfolio",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 9514,
+    "format": "webp",
+    "theme": "light",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/dark/finance.webp",
+    "purpose": "Hero backdrop with calculator",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 12796,
+    "format": "webp",
+    "theme": "dark",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/light/finance.webp",
+    "purpose": "Hero backdrop with calculator",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 11762,
+    "format": "webp",
+    "theme": "light",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/dark/brokers.webp",
+    "purpose": "Hero backdrop with comparison",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 12042,
+    "format": "webp",
+    "theme": "dark",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/light/brokers.webp",
+    "purpose": "Hero backdrop with comparison",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 11016,
+    "format": "webp",
+    "theme": "light",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/dark/academy.webp",
+    "purpose": "Hero backdrop with education",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 10928,
+    "format": "webp",
+    "theme": "dark",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/light/academy.webp",
+    "purpose": "Hero backdrop with education",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 9878,
+    "format": "webp",
+    "theme": "light",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/dark/news.webp",
+    "purpose": "Hero backdrop with news",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 11238,
+    "format": "webp",
+    "theme": "dark",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/light/news.webp",
+    "purpose": "Hero backdrop with news",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 9752,
+    "format": "webp",
+    "theme": "light",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/dark/risk.webp",
+    "purpose": "Hero backdrop with shield",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 11572,
+    "format": "webp",
+    "theme": "dark",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/light/risk.webp",
+    "purpose": "Hero backdrop with shield",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 10224,
+    "format": "webp",
+    "theme": "light",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/dark/faq.webp",
+    "purpose": "Hero backdrop with chip",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 11392,
+    "format": "webp",
+    "theme": "dark",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/light/faq.webp",
+    "purpose": "Hero backdrop with chip",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 10420,
+    "format": "webp",
+    "theme": "light",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/dark/planning.webp",
+    "purpose": "Hero backdrop with time",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 11358,
+    "format": "webp",
+    "theme": "dark",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/light/planning.webp",
+    "purpose": "Hero backdrop with time",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 10116,
+    "format": "webp",
+    "theme": "light",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/dark/journal.webp",
+    "purpose": "Hero backdrop with news",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 11238,
+    "format": "webp",
+    "theme": "dark",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/light/journal.webp",
+    "purpose": "Hero backdrop with news",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 9752,
+    "format": "webp",
+    "theme": "light",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/dark/dictionary.webp",
+    "purpose": "Hero backdrop with education",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 10928,
+    "format": "webp",
+    "theme": "dark",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/light/dictionary.webp",
+    "purpose": "Hero backdrop with education",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 9878,
+    "format": "webp",
+    "theme": "light",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/dark/about.webp",
+    "purpose": "Hero backdrop with shield",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 11572,
+    "format": "webp",
+    "theme": "dark",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  },
+  {
+    "name": "banners/light/about.webp",
+    "purpose": "Hero backdrop with shield",
+    "source": "OpenAI ImageGen / atlas",
+    "original": [
+      1254,
+      1254
+    ],
+    "optimized": [
+      640,
+      360
+    ],
+    "bytes": 10224,
+    "format": "webp",
+    "theme": "light",
+    "license": "Project-generated artwork, see asset-licenses.md",
+    "processing": "design/prepare.mjs"
+  }
+]

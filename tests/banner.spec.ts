@@ -26,7 +26,7 @@ test("banner pictures on desktop and mobile", async ({ page }) => {
       if (["NSE", "Gold", "Bull and bear"].includes(name))
         await hero.screenshot({
           path:
-            "screenshots/banner-" + width + "-" + name.split(" ")[0] + ".png",
+            "design/screenshots/banner-" + width + "-" + name.split(" ")[0] + ".png",
         });
     }
   }

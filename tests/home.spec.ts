@@ -18,7 +18,7 @@ for (const width of [1440, 768, 390])
       );
       await page.waitForTimeout(350);
       await page.screenshot({
-        path: "screenshots/" + width + "-" + mode + ".png",
+        path: "design/screenshots/" + width + "-" + mode + ".png",
         fullPage: true,
       });
       expect
@@ -41,7 +41,9 @@ for (const width of [1440, 768, 390])
     await expect(page.getByRole("group", { name: /3M/ })).toBeVisible();
     await page.getByRole("button", { name: /Search stocks/ }).click();
     await page.getByLabel("Market exchange").selectOption("BSE");
-    await page.getByLabel("Ticker").fill("wipro");
+    await page
+      .getByRole("searchbox", { name: "Ticker", exact: true })
+      .fill("wipro");
     await page.getByLabel("Watch WIPRO").click();
     await page.locator("dialog .stock button").first().press("Enter");
     await expect(page.locator("#markets")).toContainText("BSE");

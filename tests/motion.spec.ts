@@ -21,7 +21,7 @@ test("3D interaction, pause and motion preference", async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.mouse.move(0, 0);
     await page.waitForTimeout(500);
-    await page.screenshot({ path: "screenshots/motion-" + width + ".png" });
+    await page.screenshot({ path: "design/screenshots/motion-" + width + ".png" });
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(coin).toHaveCSS("animation-name", "none");

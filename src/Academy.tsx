@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { VisualGuide } from "./VisualGuide";
 const lessons = [
   [
     "Share",
@@ -223,6 +224,7 @@ export function Academy({ mode, ta }: { mode: string; ta: boolean }) {
       ) : (
         "Select a matching term."
       )}
+      {mode === "academy" && <VisualGuide />}
     </>
   );
 }

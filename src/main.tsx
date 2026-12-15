@@ -31,10 +31,13 @@ import { Gallery } from "./Gallery";
 const Chart = lazy(() => import("./Chart").then((m) => ({ default: m.Chart })));
 const Portfolio = lazy(() => import("./Portfolio"));
 import "./hub.css";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/noto-sans-tamil";
+import { HeroArtwork, FeatureRail, Ticker, Mark } from "./Cinematic";
+import "./cinematic.css";
 const Hub = lazy(() => import("./Hub"));
 const modules = [
   ["Stock explorer", "explorer", TrendingUp, "பங்குகள்"],
-  ["Terms & support", "about", Landmark, "உதவி"],
   ["Practice lab", "practice", ChartCandlestick, "பயிற்சி"],
   ["My holdings", "holdings", BriefcaseBusiness, "முதலீடு"],
   ["Trade journal", "journal", History, "குறிப்புகள்"],
@@ -43,19 +46,22 @@ const modules = [
   ["Compare brokers", "brokers", Layers, "தரகர்கள்"],
   ["Dictionary", "dictionary", Newspaper, "அகராதி"],
   ["Learning FAQ", "faq", BrainCircuit, "கேள்விகள்"],
+  ["Terms & support", "about", Landmark, "உதவி"],
 ] as const;
 const links = [
   ["Overview", "home", LayoutDashboard],
-  ...modules,
+  modules[0],
   ["Markets", "markets", ChartCandlestick],
   ["Watchlist", "watchlist", Star],
   ["Market gallery", "gallery", Landmark],
   ["Portfolio", "portfolio", BriefcaseBusiness],
   ["Sectors", "sectors", Layers],
   ["Market news", "news", Newspaper],
+  ...modules.slice(1, -1),
   ["Calculator", "calculator", Calculator],
   ["Time machine", "history", History],
   ["AI risk analysis", "risk", BrainCircuit],
+  modules[modules.length - 1],
 ] as const;
 function Spark({ id }: { id: number }) {
   const down = stocks[id].change < 0;
@@ -177,15 +183,22 @@ function App() {
       >
         <aside className={open ? "open" : ""}>
           <a className="brand" href="#home" onClick={() => toggle(false)}>
-            <TrendingUp />
-            Pangukoodam
+            <Mark />
+            <span lang="ta">
+              பங்குக்கூடம்<small lang="en">Pangukoodam</small>
+            </span>
           </a>
-          <small lang="ta">பங்குக்கூடம்</small>
           <nav>
             {links.map(([title, key, Icon, tamil], i) => (
               <div key={key}>
-                {(i === 0 || key === "calculator") && (
-                  <small>{i ? "Investment tools" : "Menu"}</small>
+                {(i === 0 || key === "practice" || key === "calculator") && (
+                  <small>
+                    {i
+                      ? key === "practice"
+                        ? "Learn & practice"
+                        : "Investment tools"
+                      : "Menu"}
+                  </small>
                 )}
                 <a
                   aria-current={active === key ? "page" : undefined}
@@ -215,7 +228,10 @@ function App() {
           >
             <Menu />
           </button>
-          <span className="mobile">Pangukoodam</span>
+          <span className="mobile" lang="ta">
+            <Mark />
+            பங்குக்கூடம்
+          </span>
           <button
             className="search"
             aria-label="Search stocks on NSE, BSE…"
@@ -294,8 +310,19 @@ function App() {
         </dialog>
         <main>
           {current ? (
-            <Suspense fallback="Loading…">
-              <Hub mode={active} title={ta ? current[3] : current[0]} ta={ta} />
+            <Suspense
+              fallback={
+                <section className="skeleton" role="status">
+                  Loading…
+                </section>
+              }
+            >
+              <Hub
+                mode={active}
+                title={ta ? current[3] : current[0]}
+                ta={ta}
+                light={light}
+              />
             </Suspense>
           ) : (
             <>
@@ -306,27 +333,23 @@ function App() {
                 initial={{ opacity: 0.75 }}
                 animate={{ opacity: 1 }}
               >
-                <div className="eyebrow">Pangukoodam</div>
-                <h1>
-                  Stock Market <em>Hub</em>
-                </h1>
-                <div>
-                  Learn • Practice • Analyze <i>•</i> Invest <i>•</i> Grow
+                <HeroArtwork />
+                <h1 lang="ta">பங்குக்கூடம்</h1>
+                <div className="strap">Stock Market Hub</div>
+                <div className="motto">
+                  Analyze <i>•</i> Trade <i>•</i> Invest <i>•</i> Grow
+                </div>
+                <div className="calls">
+                  <a href="#explorer">Explore market ↗</a>
+                  <a href="#academy">Start learning</a>
                 </div>
                 <MarketScene />
               </motion.div>
-              <div className="shortcuts">
-                {modules
-                  .filter((m) => m[1] !== "about" && m[1] !== "faq")
-                  .map(([name, key, , t]) => (
-                    <a key={key} href={"#" + key}>
-                      {ta ? t : name}
-                    </a>
-                  ))}
-              </div>
+              <FeatureRail ta={ta} search={() => dialog.current?.showModal()} />
+              <Ticker onSelect={show} />
               <div className="row heading">
                 <h2>Market overview</h2>
-                <small>11 Dec 2026 · Simulated</small>
+                <small>Demo · 11 Dec 2026 · 15:30 IST</small>
               </div>
               <div className="cards">
                 {stocks.slice(0, 3).map((s) => {
@@ -465,6 +488,15 @@ function App() {
             </>
           )}
           <footer>
+            <div className="footlinks">
+              <Mark />
+              <b lang="ta">பங்குக்கூடம்</b>
+              <a href="#academy">Academy</a>
+              <a href="#dictionary">Dictionary</a>
+              <a href="#practice">Practice lab</a>
+              <a href="#journal">Journal</a>
+              <a href="#risk">Risk awareness</a>
+            </div>
             <a href="#about">Terms, privacy, disclosures & support ↗</a>
             <br />
             For educational use only. All quotes, charts, headlines and
